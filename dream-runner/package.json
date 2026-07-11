@@ -1,0 +1,18 @@
+{
+  "name": "@matriarchy-hearth/dream-runner",
+  "version": "0.1.0",
+  "description": "The Librarian's nightly consolidation. OS-portable, graded, atomic rollback, never deletes.",
+  "type": "module",
+  "bin": {
+    "hearth-dream": "src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/dream.test.mjs",
+    "plan": "node src/cli.mjs plan",
+    "dream": "node src/cli.mjs run"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "AGPL-3.0-or-later"
+}

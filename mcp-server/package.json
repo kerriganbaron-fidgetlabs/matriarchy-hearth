@@ -1,0 +1,17 @@
+{
+  "name": "@matriarchy-hearth/commons-mcp",
+  "version": "0.1.0",
+  "description": "Read-only MCP server exposing the Matriarchy Hearth commons. No database connection, structurally.",
+  "type": "module",
+  "bin": {
+    "hearth-commons-mcp": "src/server.mjs"
+  },
+  "scripts": {
+    "start": "node src/server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.25.0"
+  },
+  "license": "AGPL-3.0-or-later"
+}

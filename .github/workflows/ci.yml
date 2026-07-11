@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  dream-runner:
+    name: Dream runner (${{ matrix.os }})
+    # Two-OS CI: the dream runner must stay OS-portable so any fork can run it.
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test test/dream.test.mjs
+        working-directory: dream-runner
+      - name: Dry-run dream over the real commons
+        run: node src/cli.mjs plan
+        working-directory: dream-runner
+
+  mcp-server:
+    name: Commons MCP smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci || npm install
+        working-directory: mcp-server
+      - run: node test/smoke.mjs
+        working-directory: mcp-server
+
+  app:
+    name: App build and unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: app
+      - run: npx eslint .
+        working-directory: app
+      - run: npx vitest run
+        working-directory: app
+      - run: npm run build
+        working-directory: app
